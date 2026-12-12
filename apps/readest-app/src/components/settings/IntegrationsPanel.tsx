@@ -60,6 +60,7 @@ import PageboundForm from './integrations/PageboundForm';
 import NeoDBForm from './integrations/NeoDBForm';
 import NotionForm from './integrations/NotionForm';
 import ObsidianForm from './integrations/ObsidianForm';
+import KoboUsbRow from './integrations/KoboUsbRow';
 import SendToReadestForm from './integrations/SendToReadestForm';
 import LocalSendForm from './integrations/LocalSendForm';
 import WebDAVForm from './integrations/WebDAVForm';
@@ -961,6 +962,9 @@ const IntegrationsPanel: React.FC = () => {
             </div>
           </div>
         </div>
+      )}
+      {(appService?.isDesktopApp || appService?.isAndroidApp) && appService.canReadExternalDir && (
+        <KoboUsbRow app={appService} />
       )}
     </div>
   );
